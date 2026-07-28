@@ -30,6 +30,13 @@ export default function Quiz() {
         }
     };
 
+    const handlePrevious = () => {
+        if (currentIndex > 0) {
+            setCurrentIndex((prev) => prev - 1);
+            setSelectedOption(null);
+        }
+    };
+
     const handleRestart = () => {
         setCurrentIndex(0);
         setSelectedOption(null);
@@ -39,7 +46,7 @@ export default function Quiz() {
 
     if (isFinished) {
         return (
-            <div className="max-w-md mx-auto mt-20 p-6 bg-white rounded-2xl shadow-md text-center">
+            <div className="max-w-md mx-auto mt-20 p-6 bg-pink-300 rounded-2xl shadow-md text-center">
                 <h2 className="text-2xl font-bold mb-4">Quiz Complete!</h2>
                 <p className="text-lg mb-6">
                     You scored <span className="font-semibold">{score}</span> out of{" "}
@@ -47,7 +54,7 @@ export default function Quiz() {
                 </p>
                 <button
                     onClick={handleRestart}
-                    className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                    className="px-6 py-2 bg-pink-400 text-pink rounded-lg hover:bg-blue-700 transition"
                 >
                     Try Again
                 </button>
@@ -56,18 +63,18 @@ export default function Quiz() {
     }
 
     return (
-        <div className="max-w-md mx-auto mt-20 p-6 bg-white rounded-2xl shadow-md">
-            <p className="text-sm text-gray-500 mb-2">
+        <div className="max-w-md mx-auto mt-20 p-6 bg-pink rounded-2xl shadow-md shadow-pink-200 text-center">
+            <p className="text-sm text-pink-400 mb-2">
                 Question {currentIndex + 1} of {questions.length}
             </p>
-            <h2 className="text-xl font-semibold mb-6">{currentQuestion.question}</h2>
+            <h2 className="text-xl font-semibold text-pink-300 mb-6">{currentQuestion.question}</h2>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col text-pink-300 gap-3">
                 {currentQuestion.options.map((option, index) => {
                     const isSelected = selectedOption === index;
                     const isCorrect = index === currentQuestion.correctAnswerIndex;
 
-                    let styles = "border-gray-300 hover:bg-gray-50";
+                    let styles = "border-pink-300 hover:bg-gray-50";
                     if (selectedOption !== null) {
                         if (isCorrect) {
                             styles = "border-green-500 bg-green-50 text-green-700";
@@ -90,12 +97,22 @@ export default function Quiz() {
             </div>
 
             {selectedOption !== null && (
-                <button
-                    onClick={handleNext}
-                    className="mt-6 w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-                >
-                    {currentIndex + 1 === questions.length ? "See Results" : "Next Question"}
-                </button>
+                <div className="mt-6 flex justify-between gap-4">
+                    <button
+                        onClick={handlePrevious}
+                        disabled={currentIndex === 0}
+                        className="mt-6 w-full py-2 bg-pink-400 text-pink rounded-lg hover:bg-pink-700 transition position: relative; left: 1; right: 0; margin: auto;"
+                    >
+                        Previous Question
+                    </button>
+                    <button
+                        onClick={handleNext}
+                        disabled={currentIndex + 1 === questions.length && selectedOption === null}
+                        className="mt-6 w-full py-2 bg-pink-400 text-pink rounded-lg hover:bg-pink-700 transition position: relative; left: 0; right: 1; margin: auto;"
+                    >
+                        {currentIndex + 1 === questions.length ? "See Results" : "Next Question"}
+                    </button>
+                </div>
             )}
         </div>
     );
