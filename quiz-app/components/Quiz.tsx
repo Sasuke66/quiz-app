@@ -13,7 +13,7 @@ export default function Quiz() {
     const currentQuestion = questions[currentIndex];
     const selectedOption = answers[currentIndex];
 
-    const score = answers.reduce((total, answer, index) => {
+    const score = answers.reduce<number>((total, answer, index) => {
         if (answer === questions[index].correctAnswerIndex) {
             return total + 1;
         }
